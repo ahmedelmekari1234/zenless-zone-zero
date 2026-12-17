@@ -4,104 +4,239 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>w3-final-src-el-mekari-ahmed</title>
-    <script type="module" crossorigin src="./assets/main-B5Rua9LU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-N9_NQPDk.css">
+    <title>Le jeu – Zenless Zone Zero</title>
+    <script type="module" crossorigin src="./assets/main-DfEXv5DY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-DZA4v8oc.css">
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col">
     <header>
-      
- 
       <div class="navbar bg-base-100 shadow-sm">
-
         <!-- GAUCHE : menu mobile (☰) + logo -->
         <div class="navbar-start">
           <div class="dropdown">
             <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-              <svg aria-label="Menu" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
+              <svg
+                aria-label="Menu"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h8m-8 6h16"
+                />
+              </svg>
             </div>
-            <ul tabindex="-1" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+            <ul
+              tabindex="-1"
+              class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            >
               <li><a href="index.html">Accueil</a></li>
               <li><a href="jeu.html" class="menu-active">Jeu</a></li>
               <li><a href="contact.html">Contact</a></li>
             </ul>
           </div>
-          <a href="index.html" class="btn btn-ghost h-auto">
-            <img src="./assets/zzz-logo-Dat0dgBI.svg" alt="logo" class="h-10 w-auto">
+          <a href="index.html" class="logo-lien btn btn-ghost h-auto">
+            <img
+              src="./assets/zzz-logo-Dat0dgBI.svg"
+              alt="Logo de Zenless Zone Zero"
+              class="h-17 w-auto"
+            />
           </a>
         </div>
 
         <!-- MILIEU : liens (grand écran seulement) -->
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal px-1 gap-1">
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="jeu.html" class="menu-active">Jeu</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html" class="w-28 justify-center">Accueil</a></li>
+            <li><a href="jeu.html" class="menu-active w-28 justify-center">Jeu</a></li>
+            <li><a href="contact.html" class="w-28 justify-center">Contact</a></li>
           </ul>
         </div>
 
         <!-- DROITE -->
         <div class="navbar-end">
           <label class="swap">
-  <!-- this hidden checkbox controls the state -->
-  <input type="checkbox" />
+            <input id="soundToggle" type="checkbox" />
 
-  <!-- volume on icon -->
-  <svg
-    class="swap-on h-10 w-10 fill-current"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24">
-    <path
-      d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.84 14,18.7V20.77C18,19.86 21,16.28 21,12C21,7.72 18,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.76 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
-  </svg>
+            <i data-lucide="volume-2" class="swap-on h-10 w-10"></i>
 
-  <!-- volume off icon -->
-  <svg
-    class="swap-off h-10 w-10 fill-current"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24">
-    <path
-      d="M3,9H7L12,4V20L7,15H3V9M16.59,12L14,9.41L15.41,8L18,10.59L20.59,8L22,9.41L19.41,12L22,14.59L20.59,16L18,13.41L15.41,16L14,14.59L16.59,12Z" />
-  </svg>
-</label>
-         <label class="swap swap-rotate">
-  <!-- this hidden checkbox controls the state -->
-  <input type="checkbox" class="theme-controller" value="dark" />
+            <i data-lucide="volume-x" class="swap-off h-10 w-10"></i>
+          </label>
+          <label class="swap swap-rotate">
+            <input
+              id="themeToggle"
+              type="checkbox"
+              class="theme-controller"
+              value="dark"
+            />
 
-  <!-- sun icon -->
-  <svg
-    class="swap-off h-10 w-10 fill-current"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24">
-    <path
-      d="M5.64,17l-.71.71a1,1,0,0,0,0,1.41,1,1,0,0,0,1.41,0l.71-.71A1,1,0,0,0,5.64,17ZM5,12a1,1,0,0,0-1-1H3a1,1,0,0,0,0,2H4A1,1,0,0,0,5,12Zm7-7a1,1,0,0,0,1-1V3a1,1,0,0,0-2,0V4A1,1,0,0,0,12,5ZM5.64,7.05a1,1,0,0,0,.7.29,1,1,0,0,0,.71-.29,1,1,0,0,0,0-1.41l-.71-.71A1,1,0,0,0,4.93,6.34Zm12,.29a1,1,0,0,0,.7-.29l.71-.71a1,1,0,1,0-1.41-1.41L17,5.64a1,1,0,0,0,0,1.41A1,1,0,0,0,17.66,7.34ZM21,11H20a1,1,0,0,0,0,2h1a1,1,0,0,0,0-2Zm-9,8a1,1,0,0,0-1,1v1a1,1,0,0,0,2,0V20A1,1,0,0,0,12,19ZM18.36,17A1,1,0,0,0,17,18.36l.71.71a1,1,0,0,0,1.41,0,1,1,0,0,0,0-1.41ZM12,6.5A5.5,5.5,0,1,0,17.5,12,5.51,5.51,0,0,0,12,6.5Zm0,9A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z" />
-  </svg>
+            <i data-lucide="sun" class="swap-off h-10 w-10"></i>
 
-  <!-- moon icon -->
-  <svg
-    class="swap-on h-10 w-10 fill-current"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24">
-    <path
-      d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z" />
-  </svg>
-</label>
+            <i data-lucide="moon" class="swap-on h-10 w-10"></i>
+          </label>
         </div>
-
       </div>
     </header>
 
-    
-    <main>
-    <h1 class="font-['Anton'] text-5xl text-center">ZENLESS ZONE ZERO</h1> 
+    <main class="flex-1">
+      <h1 class="mt-8 font-['Anton'] text-5xl text-center md:text-7xl">
+        ZENLESS ZONE ZERO : APERÇU DU JEU
+      </h1>
+
+      <section
+        id="concept"
+        class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-2"
+      >
+        <div>
+          <h2 class="font-['Anton'] text-5xl uppercase text-blue-600 md:text-6xl">Le concept</h2>
+          <p class="mt-4">
+            Zenless Zone Zero est un jeu d'action urbain et fantastique. Des
+            zones étranges appelées « Cavités » (hollow en anglais) ont avalé la planète. C'est un jeu axé sur l'histoire, mais qui a la particularité d'avoir un système de RPG : on obtient des personnages grâce à des sessions de travail dans le jeu, on les améliore et on fait le contenu secondaire, en plus de l'histoire.
+          </p>
+        </div>
+
+        <figure>
+          <img src="./assets/Ballet_Twins_Hollow_In-Game-BCobuyop.webp" alt="photo d'un hollow"
+               class="w-full rounded-box shadow-lg">
+          <figcaption class="mt-2 text-sm opacity-60">Une cavité dans Zenless Zone Zero.</figcaption>
+        </figure>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-6 pb-16">
+        <h3 class="text-center font-['Anton'] text-xl uppercase md:text-2xl">Démonstration du menu des statistiques, talents, armes et « cinéma » du personnage Ye Shunguang</h3>
+        <div id="galerie" class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+         
+
+          <a href="./src/assets/images/jeu/zzz-ysg-stats.webp" data-pswp-width="1920" data-pswp-height="1080">
+            <img src="./assets/zzz-ysg-stats-BxfOpQAv.webp" alt="Menu des statistiques d'un agent" loading="lazy"
+                 class="aspect-video w-full cursor-zoom-in rounded-box object-cover shadow-lg transition hover:scale-105">
+          </a>
+
+          
+          <a href="./src/assets/images/jeu/zzz-ysg-competences.webp" data-pswp-width="1920" data-pswp-height="1080">
+            <img src="./assets/zzz-ysg-competences-CfGVGKKc.webp" alt="Menu des compétences d'un agent" loading="lazy"
+                 class="aspect-video w-full cursor-zoom-in rounded-box object-cover shadow-lg transition hover:scale-105">
+          </a>
+          <a href="./src/assets/images/jeu/zzz-ysg-equipement.webp" data-pswp-width="1920" data-pswp-height="1080">
+            <img src="./assets/zzz-ysg-equipement-CGS2794I.webp" alt="Menu d'équipement d'un agent" loading="lazy"
+                 class="aspect-video w-full cursor-zoom-in rounded-box object-cover shadow-lg transition hover:scale-105">
+          </a>
+          
+          <a href="./src/assets/images/jeu/zzz-ysg-vision.webp" data-pswp-width="1920" data-pswp-height="1080">
+            <img src="./assets/zzz-ysg-vision-D55Br5Nu.webp" alt="Menu du mindscape (cinéma) d'un agent" loading="lazy"
+                 class="aspect-video w-full cursor-zoom-in rounded-box object-cover shadow-lg transition hover:scale-105">
+          </a>
+        </div>
+      </section>
+
+      <section
+        id="controles"
+        class="mx-auto grid max-w-6xl items-start gap-10 px-6 py-16 md:grid-cols-2"
+      >
+        <div>
+          <h2 class="font-['Anton'] text-5xl uppercase text-blue-600 md:text-6xl">Le jeu</h2>
+          <h3 class="mt-10 font-['Anton'] text-4xl uppercase md:text-4xl">Les contrôles</h3>
+
+          <h3 class="mt-5 flex items-center gap-3 font-['Anton'] text-xl uppercase">
+            <img src="./assets/icon-attack-normal-CJSS7hZr.webp" alt="" class="h-9 w-9 object-contain [clip-path:circle(42%)]">
+            Attaque normale
+          </h3>
+          <p class="mt-4">
+            L'attaque de base. En enchaînant les coups, l'agent exécute un combo et accumule de l'énergie. Les animations varient selon le personnage joué.
+          </p>
+          <p class="mt-2">Touche : <kbd class="kbd">Clic gauche</kbd></p>
+
+          <h3 class="mt-5 flex items-center gap-3 font-['Anton'] text-xl uppercase">
+            <img src="data:image/webp;base64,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" alt="" class="h-9 w-9 object-contain">
+            Attaque spéciale
+          </h3>
+          <p class="mt-4">
+            L'attaque spéciale utilise de l'énergie et inflige des dégâts considérables à l'ennemi. Elle peut aussi augmenter les dégâts ou soigner, selon le type de support que nous jouons.
+          </p>
+
+         <p class="mt-2">Touche : <kbd class="kbd">E</kbd></p> 
+            <h3 class="mt-5 flex items-center gap-3 font-['Anton'] text-xl uppercase">
+            <img src="data:image/webp;base64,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" alt="" class="h-9 w-9 object-contain">
+            Le changement / La parade
+          </h3>
+          <p class="mt-4">
+            Le changement permet aussi de parer. La parade est une action défensive que le joueur peut exécuter. Chaque agent a une parade différente.
+          </p>
+
+          <p class="mt-2">Touche : <kbd class="kbd">Espace</kbd></p>
+
+            <h3 class="mt-5 flex items-center gap-3 font-['Anton'] text-xl uppercase">
+            <img src="data:image/webp;base64,UklGRuQDAABXRUJQVlA4WAoAAAAQAAAALQAALQAAQUxQSDoBAAABgGNt2zHniW3bqVJ5AdPG/5kuNjonle1sIKVtq7Zt2/145vveFUTEBEBjf6Ficufx+/t+b7JW7Au+ZmmjvxK1v8YyLdiZ51xJGF7nmDMK35Mw3gtnYdQm4dhipJHNmoTrmo0G3ucSzpcBatlsS7ifW6lhsC0huGmgqkNCskOFSEJUpMT8mMqxuUKOhGwuAMtbOreWQJKEcDIwQWkSrr+Ufl3FEtLiRlqNA7QGNmlt3tK6eaX1/knr84bWwzqtrXFaEzW0qgVagusvpX9PTFCaA5IoZQCWL3TezAEU0ykFANNDKpfGCoiiEgel2l00+qDS6JjCiZUqeD/xe/KEumFXvB7CoL7NGp81F2hq3Mmj0wgMsy5ZnWSCrX3xA4uHMmswN8tb1WQ1zwx8A8Udcxdf399f14sdQiA0BlZQOCCEAgAA0AsAnQEqLgAuAD7RWqVNqCUjojHTOAEAGglpABEjOEtZnr4707AfSBTQfGPqF+Uh6zv24WtTmQ2cLayf+ipqu6pDLSObGWrK4NsIJQ9RSZH2Hk5rouC+7vBzwYPtivT7WknuIDyVAAD+/ofTsybqEH8I4GzEp2iZCrHh5hquX6Y1D+n0n5FdtEQIZTc51lfSypOaw99qZ1ttFgOJH9fHqRrU2/FTykNPGMp9optemZ0nenO98y7ei//AizwDLnC76UWbc0SycY91QJ6YbAPLfdTflcHiHqlf9rFQuc57q80bCGJK+0ThYk2Babv1z115PSh+8EmGDAUqzGNzzjTGdKIhe5Wpa4Qbj133VkXJDtWFr98uIA6mqkZn6SmDX/k5+44tEgaHlEf1pqXb+IuoUKG4hlAdb9xS86M7FQPJS1aMv6+97tvlSKtJ4qBJ57rkIjgRgFgJGAv74sbV+seUg3PM1Ad60MM9Gp93SGVpIjFWrZQ59zyKbSmjZVkD3UKpjEg5a7zSiXCC9nK+cluGlh6Nu5eoYv39Xq5VgOOHoZ5fyQUC3NykCWJefAk6zoCPG3ntASCTM84HKol/DXa6gmOYzdpFZueyHIBvwVFjyk6vM1Hx+QCGvnlWOF/QfR1EnfTcawNPqbA5NEv2Qqffdmmf9rajpjtw8HfOEqJwx8/cT5Prh93hqZ8F33OiboC4VSC/DB8MhSE3GfU4xoSmmw+XjwF5kDNszUwQmtEgxcBQWgAZsTNMvZEFSPZv+WFGNWZKnzPmI3bBFqC92iThPFmjg/ZOVAnA6jYGZkbL9yfMj5rHlGChfTce1jK5WRAez0sOmsG6V1i4P43UjZMtS4AAAAA=" alt="" class="h-9 w-9 object-contain">
+            L'esquive
+          </h3>
+          <p class="mt-4">
+            L'esquive est une mécanique utilisée quand le joueur ne peut pas parer. La personne appuie sur le bouton pour s'élancer et, au bon moment, obtient ce que nous appelons une « perfect frame » : un état d'invincibilité.
+          </p>
+
+          <p class="mt-2">Touche : <kbd class="kbd">Shift/Clic droit</kbd></p>
+
+            <h3 class="mt-5 flex items-center gap-3 font-['Anton'] text-xl uppercase">
+            <img src="./assets/icon-ultime-B6haXf4S.webp" alt="" class="h-9 w-9 object-contain">
+            L'ultime
+          </h3>
+          <p class="mt-4">
+           L'ultime est l'attaque la plus puissante. Pour les supports, c'est leur soin le plus fort ou le plus grand bonus qu'ils peuvent accorder.
+          </p>
+          <p class="mt-2">Touche : <kbd class="kbd">Q</kbd></p>
+
+        </div>
+
+        <div class="grid gap-8 md:mt-44 md:self-center">
+          <figure>
+            <video src="./assets/zenless-gameplay-demonstration_01-DCi45d7b.mp4" poster="./assets/poster-controles-CFN5IKEM.webp" preload="none" loop muted controls
+                   class="aspect-video w-full rounded-box object-cover shadow-lg"></video>
+            <figcaption class="mt-2 text-sm opacity-60">Plus longue démonstration</figcaption>
+          </figure>
+
+          <figure>
+            <video src="./assets/zenless-gameplay-demonstration_02-B-yO63-F.mp4" poster="./assets/poster-controles-CFN5IKEM.webp" preload="none" loop muted controls
+                   class="aspect-video w-full rounded-box object-cover shadow-lg"></video>
+            <figcaption class="mt-2 text-sm opacity-60">Courte démonstration</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="parcours" class="mx-auto max-w-6xl px-6 py-16">
+        <h3 class="mt-10 font-['Anton'] text-4xl uppercase md:text-4xl">Le parcours du joueur</h3>
+        <div class="mt-10 grid gap-10 md:grid-cols-2">
+
+          <figure id="zoneCarte1" class="relative aspect-video overflow-hidden rounded-box border-2 border-base-content/30 shadow-xl">
+            <img src="./assets/zone-carte-1-D9-NknV4.webp" alt="Menu des zones : Sixième rue et autres" loading="lazy" class="h-full w-full object-cover">
+          </figure>
+
+          <figure id="zoneCarte2" class="relative aspect-video overflow-hidden rounded-box border-2 border-base-content/30 shadow-xl">
+            <img src="./assets/zone-carte-2-Bx9K6ttm.webp" alt="Menu des zones : place Lumina et autres" loading="lazy" class="h-full w-full object-cover">
+          </figure>
+
+          <figure id="zoneVille" class="relative aspect-video overflow-hidden rounded-box border-2 border-base-content/30 shadow-xl">
+            <img src="./assets/zone-ville-_FSSDjqC.webp" alt="Personnage dans la ville" loading="lazy" class="h-full w-full object-cover">
+          </figure>
+
+          <div id="plusEncore" class="flex aspect-video items-center justify-center rounded-box border-2">
+            <p class="font-['Anton'] text-4xl uppercase">ET PLUS ENCORE !</p>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="footer footer-center bg-base-200 text-base-content p-6">
+    <footer class="footer footer-center bg-base-200 text-base-content p-6 mt-3">
       <p>
-        Projet étudiant réalisé par Ahmed ElM.<br>
-        Techniques d'intégration multimédia, Collège Montmorency.<br>
+        Projet étudiant réalisé par Ahmed ELM.<br />
+        Techniques d'intégration multimédia, Collège Montmorency.<br />
         Non affilié aux titulaires des droits.
       </p>
+      
     </footer>
   </body>
 </html>
